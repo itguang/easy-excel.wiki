@@ -1,4 +1,4 @@
-## 导出Excel
+## 1.导出Excel
 
 导出 Excel 相关的 API 都在 ExcelWriter 类,可以方便的自定义列顺序,列名称,列样式等。
 
@@ -59,7 +59,7 @@ public class Product {
 
 ![3DWpTO.png](https://s2.ax1x.com/2020/02/28/3DWpTO.png)
 
-### Excel模版导出
+## 2.Excel模版导出
 
 有时候我们做导出Excel操作时，需要有个模版，Easy-Excel 也支持模版导出的功能
 
@@ -108,7 +108,7 @@ public class Employee {
 
 ![3c1sOA.png](https://s2.ax1x.com/2020/03/01/3c1sOA.png)
 
-## Excel 导入
+## 3.Excel 导入
 
 Excel 导入 操作也是使用 @ExcelColumnName 注解，看下面这个导入示例：
 
@@ -129,7 +129,7 @@ Excel 导入 操作也是使用 @ExcelColumnName 注解，看下面这个导入�
 ```
 需要注意的是，如果我们Excel 有表格头即 SheetHeader ，需要跳过这一行，使用 `columnNameRowNum(1)` 进行`columnName`的行数。
 
-## Excel 导入非空检验,并返回错误信息
+## 3.Excel 导入非空检验,并返回错误信息
 
 有时候我们导入文件的时候需要对某些字段做非空校验,或者是业务强相关校验,这时候可以考虑使用 `required`属性, 并且继承 `ErrorInfoRow` 实体类.
 比如我们下面的实体类:
@@ -212,4 +212,22 @@ public class ErrorInfoRow {
 最后出错的导入信息,会多出一个excel 列
 ![8TuqqH.png](https://s1.ax1x.com/2020/03/23/8TuqqH.png)
 
+## 4.多 sheet 导出支持
 
+```java
+    @Test
+    public void write_multi_sheet() throws Exception {
+
+        ArrayList<OrderEntity> orders = new ArrayList<>();
+        orders.add(new OrderEntity(100, "fghjkl"));
+
+        Workbook workbook = ExcelWriter.create().addSheet("第一个", "商品数据", products, Product.class)
+                .addSheet("第二个", orders, OrderEntity.class)
+                .getWorkbook();
+
+        File file = new File(MULTI_SHEET_XLSX);
+        OutputStream outputStream = new FileOutputStream(file);
+        workbook.write(outputStream);
+        outputStream.close();
+    }
+```
